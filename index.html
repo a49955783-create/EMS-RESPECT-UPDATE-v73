@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تحديث مركز العمليات للصحة</title>
+    <link rel="icon" type="image/png" href="./logo-left.png" />
+</head>
+  <body>
+  <div id="global-copy-toast" aria-live="polite">تم النسخ</div>
+  <div id="intro-overlay" aria-hidden="true">
+    <div class="intro-card">
+      <div class="siren"><span class="light red"></span><span class="light blue"></span></div>
+      <div class="intro-title">EMS</div>
+      <div class="heartbeat"><span></span></div>
+    </div>
+  </div>
+  <script>
+  (function(){ var el=document.getElementById('intro-overlay'); if(el){ setTimeout(function(){ el.classList.add('hide'); el.addEventListener('transitionend', function(){ el.remove&&el.remove(); }, {once:true}); }, 1400);} })();
+  (function(){ function nb(el){ return el && (el.tagName==='BUTTON'?el:(el.closest&&el.closest('button'))); }
+    document.addEventListener('click', function(e){ var b=nb(e.target); if(!b)return; var t=(b.textContent||'').trim(); if(/نسخ\s*النتيجة/.test(t)){ var toast=document.getElementById('global-copy-toast'); if(!toast)return; toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); }, 1300);} }, true);
+  })();
+  (function(){ // tag buttons for styling
+    function tag(){ document.querySelectorAll('button').forEach(function(b){ var t=(b.textContent||'').replace(/\s+/g,' ').trim();
+      if(/وضع\s*داكن\/فاتح|داكن\s*\/\s*فاتح/.test(t)) b.classList.add('btn-toggle');
+      if(/إضافة\s*سطر\s*جديد/.test(t)) b.classList.add('btn-add-row');
+      if(/^حذف$/.test(t)) b.classList.add('btn-del'); }); }
+    tag(); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
+  })();
+  (function(){ // mobile: enlarge NAME inputs even for new rows
+    if(!window.matchMedia('(max-width: 640px)').matches) return;
+    function tweak(){ document.querySelectorAll('.items input[type="text"], .items select').forEach(function(el){ var ph=(el.getAttribute('placeholder')||'').trim(); if(!/كود/.test(ph)){ el.style.width='100%'; el.style.minHeight='64px'; el.style.height='64px'; el.style.fontSize='17px'; el.style.lineHeight='1.35'; }}); }
+    tweak(); new MutationObserver(tweak).observe(document.body,{childList:true,subtree:true});
+  })();
+  (function(){ // inject extra الحالة options
+    function inject(){ document.querySelectorAll('select').forEach(function(s){ var texts=[].map.call(s.options, o=> (o.text||o.value||'').trim());
+      var looksLikeStatus = texts.some(x=>/في\s*الخدمة/.test(x)) && texts.some(x=>/مشغول/.test(x)) && texts.some(x=>/خارج\s*الخدمة/.test(x));
+      if(!looksLikeStatus) return; function ensure(v){ var ex=[].some.call(s.options, o=> (o.text||o.value||'').trim()===v); if(!ex){ var opt=document.createElement('option'); opt.value=v; opt.text=v; s.appendChild(opt);} }
+      ensure('مشغول - تدريب'); ensure('مشغول - اختبار'); }); }
+    inject(); new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
+  })();
+  </script>
+
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>
